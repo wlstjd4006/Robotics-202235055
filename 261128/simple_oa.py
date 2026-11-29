@@ -32,12 +32,14 @@ class SimpleObstacleAvoider(Node):
             ts.twist.angular.z = 0.0
             ts.twist.linear.x = self.linear_speed
         else:
-            ts.twist.angular.x = self.angular_speed
-            ts.twist.linear.x = 0
-            ts.twist.linear.x = self.angular_speed if left_avg > right_avg else -self.angular_speed
+            ts.twist.linear.x = 0.0
+            ts.twist.angular.z = (
+                self.angular_speed
+                if left_avg > right_avg
+                else -self.angular_speed
+            )
 
         self.cmd_pub.publish(ts)
-
 
 def main():
     rclpy.init()
