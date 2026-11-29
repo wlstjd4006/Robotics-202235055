@@ -312,3 +312,5 @@ distances 배열에 저장
 4. 코드를 컴파일하고 ESP32에 업로드한다.
 5. Serial Monitor를 열고 Baud Rate를 115200으로 설정한다.
 6. 전방 최소 거리, 좌우 평균 거리 및 이동 방향을 확인한다.
+
+<img width="476" height="594" alt="스크린샷 2026-11-29 오전 11 49 39" src="https://github.com/user-attachments/assets/207599f4-17f8-4d6a-8dc6-b071a001dc1b" />
