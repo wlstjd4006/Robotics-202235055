@@ -11,9 +11,9 @@ class SimpleYawObstacleAvoider(Node):
     def __init__(self):
         super().__init__('simple_yaw_obstacle_avoider')
 
-        self.cmd_pub = ...
-        self.scan_sub = ...
-        self.odom_sub = ...
+        self.cmd_pub = self.create_publisher(TwistStamped, '/cmd_vel', 10)
+        self.scan_sub = self.create_subscription(LaserScan, '/scan', self.scan_callback, 10)
+        self.odom_sub = self.create_subscription(Odometry, '/odom', self.odom_callback, 10)
 
         self.state = "MOVE"
 
@@ -27,7 +27,8 @@ class SimpleYawObstacleAvoider(Node):
         self.rotation_angle = math.pi / 6
 
     def odom_callback(self, msg: Odometry):
-        quat = [...]
+        q = msg.pose.pose.orientation
+        quat = [q.x, q.y, q.z, q.w]
         _, _, self.current_yaw = euler_from_quaternion(quat)
 
     def scan_callback(self, scan: LaserScan):
@@ -45,16 +46,16 @@ class SimpleYawObstacleAvoider(Node):
         if self.state == "TURN":
             angle_diff = self.normalize_angle(self.target_yaw - self.current_yaw)
 
-            if ... > ...:
-                ts.twist.linear.x = ...
-                ts.twist.angular.z = ... * ...
+            if angle_diff > self.yaw_tolerance:
+                ts.twist.linear.x = 0.0
+                ts.twist.angular.z = self.angular_speed * (1 if angle_diff > 0 else -1)
             else:
                 self.state = "MOVE"
 
         else:
-            if ... > ...:
-                ts.twist.linear.x = ...
-                ts.twist.angular.z = ...
+            if front_min > self.front_threshold:
+                ts.twist.linear.x = self.linear_speed
+                ts.twist.angular.z = 0.0
             else:
                 self.state = "TURN"
 
@@ -64,7 +65,7 @@ class SimpleYawObstacleAvoider(Node):
                 ts.twist.linear.x = 0.0
                 ts.twist.angular.z = self.angular_speed * turn_dir
 
-        ...  # 값이 설정된 TwistStamped 메세지를 Publish
+        self.cmd_pub.publish(ts)
 
     def normalize_angle(self, angle):
         return math.atan2(math.sin(angle), math.cos(angle))
