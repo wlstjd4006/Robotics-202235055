@@ -28,8 +28,8 @@ class SimpleObstacleAvoider(Node):
 
         ts = TwistStamped()
 
-        if left_avg > right_avg:
-            ts.twist.angular.z = 0
+        if front_min > self.front_threshold:
+            ts.twist.angular.z = 0.0
             ts.twist.linear.x = self.linear_speed
         else:
             ts.twist.angular.x = self.angular_speed
