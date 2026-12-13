@@ -11,9 +11,11 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch',            # 수정
-                            ['launch/my_world1.launch.py']),
+                            ['launch/my_world1.launch.py'],
+                            ['launch/narrow_world.launch.py']),
         ('share/' + package_name + '/worlds',            # 수정
-                            ['worlds/custom_world.world']),
+                            ['worlds/custom_world.world'],
+                            ['worlds/narrow_world.world']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
